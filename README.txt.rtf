@@ -1,0 +1,49 @@
+Database Name: travel_company
+
+Tables:
+1. bookings
+2. trips
+
+Table Structures:
+1. bookings:
+   - booking_id (int): Unique identifier for each booking
+   - trip_id (int): Foreign key referencing trips(trip_id)
+   - customer_name (varchar): Full name of the customer
+   - customer_email (varchar): Customer email address
+   - customer_phone (varchar): Customer phone number
+   - num_travelers (int): Number of travelers in booking
+   - total_amount (decimal): Total booking amount
+   - payment_method (varchar): Payment method used
+   - card_number (varchar): Last 4 digits of card for display only
+   - booking_date (timestamp): Date and time of booking
+   - special_requests (text): Customer special requests or notes
+
+2. trips:
+   - trip_id (int): Unique identifier for each trip
+   - trip_name (varchar): Name of the tour package
+   - destination (varchar): Main destination or cities covered
+   - duration_days (int): Number of days for the trip
+   - price (decimal): Price per person in USD
+   - start_date (date): Trip start date
+   - end_date (date): Trip end date
+   - available_seats (int): Number of available seats
+   - description (text): Brief trip description
+   - itinerary (text): Day-by-day itinerary
+   - inclusions (text): Services included (separate with "|")
+   - exclusions (text): Not included services (separate with "|")
+   - requirements (text): Travel requirements (separate with "|")
+   - image_url (varchar): Path to trip image
+
+Special Instructions for Testing:
+1. The database is named **`travel_company`**.
+2. Use **PDO** with prepared statements to interact with the database.
+3. Ensure that all **INSERT** queries handle correct data formatting, particularly for **dates** and **decimals**.
+4. Make sure that when a booking is made, **available seats** are updated in the **trips** table, and the **booking_id** is auto-incremented.
+5. The `image_url` field should point to valid image paths relative to the web server's root directory (e.g., `images/gaza.jpg`).
+6. Data integrity: The foreign key constraint ensures that each **booking** is associated with an existing **trip**. Any changes to the trip table will affect the booking data.
+
+For testing:
+1. Ensure the images exist in the **`images/`** directory of your project for proper display in the trip details page.
+2. Test the booking system by selecting a trip, filling out the booking form, and verifying that the booking is recorded and that available seats are updated.
+3. Test edge cases such as booking more seats than available, invalid email formats, and invalid card number formats.
+
